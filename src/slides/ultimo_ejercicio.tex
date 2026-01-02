@@ -73,8 +73,8 @@ Con ello, escribamos el siguiente pseudocódigo:
         \State $suma \gets (0,0)$
         \If{$tupla \neq \{\}$}
         \For{$i = 1, \ldots, |tuplas|$}
-            \State $suma_1 \gets tupla[i]_1$
-            \State $suma_2 \gets tupla[i]_2$
+            \State $suma_1 \gets suma_1 + tupla[i]_1$
+            \State $suma_2 \gets suma_2 + tupla[i]_2$
         \EndFor
         \EndIf
         \State \Return $suma$
