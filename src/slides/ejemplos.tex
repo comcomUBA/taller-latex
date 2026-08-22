@@ -402,14 +402,20 @@ int sumar(int x, int y) {
     Escribamos en \LaTeX{}  este mismo texto. 
     
     \begin{tcolorbox}[colframe=color1]
-        (\ldots) teniendo en cuenta esto, podemos definir el \textbf{teorema de Bayes} como:
-        \[P(A|B) = \frac{P(B|A)P(A)}{P(B)}\]
-        para utilizar esto, queremos primero implementar la función \texttt{probaCondicional} de la siguiente manera
+        (\ldots) teniendo en cuenta esto, podemos especificar la postcondición del procedimiento \textbf{mínimo} como:
+        \[
+            \{\mathit{res} \in L \land%
+            (\forall n : \mathbb{Z})((n \in L \land y \neq \mathit{res}) \to%
+                n > \mathit{res})\}
+        \]
+        . Veamos si la siguiente implementación del procedimiento cumple la postcondición:
 \begin{lstlisting}[language=python]
-def probaCondicional(A, B):
-    numerador   = proba(interseccion(A, B))
-    denominador = proba(B)       
-    return division(numerador, denominador)
+def mínimo(L):
+    res = L[0]
+    for n in L:
+        if n > res:
+            res = n
+    return res
 \end{lstlisting}
 \end{tcolorbox}
     
