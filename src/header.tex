@@ -95,11 +95,34 @@
 \usepackage[labelfont={color=codeorange}]{caption}
 \renewcommand{\figurename}{\textcolor{codeorange}{Figura}}
 
-\newcommand{\fileuri}{https://raw.github.com/comcomUBA/taller-latex/main/src/template}
+\newcommand{\gitbranch}{r-2026-2c}
+\newcommand{\fileuri}{https://raw.github.com/comcomUBA/taller-latex/\gitbranch/src/template}
 
 \newcommand{\wlserver}{https://www.overleaf.com}
 \newcommand{\wlnewdoc}[1]{\wlserver/docs?snip\_uri=\fileuri/#1\&splash=none}
 
+\ExplSyntaxOn
+\cs_new_protected:Npn \__wl_process_pair:w #1 = #2 \q_stop{%
+    \tl_put_right:Nn \l_tmp_uri { \&snip_uri[]=\fileuri/#1 }%
+    \tl_put_right:Nn \l_tmp_title { \&snip_name[]=#2 }%
+  }
+
+% \wlnewdocmany[<comando>]{archivo_uri1.tex=archivo_nombre1.tex, ...}
+% - <comando> es opcional. Default: \href
+\NewDocumentCommand{\wlnewdocmany}{O{\href} m}{%
+  \tl_clear:N \l_tmp_uri%
+  \tl_clear:N \l_tmp_title%
+  \clist_map_inline:nn { #2 }{%
+    \__wl_process_pair:w ##1 \q_stop%
+  }%
+  \use:e{\exp_not:N #1{%
+    \wlserver/docs?splash=none%
+    \exp_not:V \l_tmp_uri%
+    \exp_not:V \l_tmp_title%
+  }}
+}
+
+\ExplSyntaxOff
 
 % ******** newcommands ********* %
 \newcommand{\cmd}[1]{{\color[HTML]{008000}\bftt{#1}}}
@@ -132,6 +155,7 @@
      \input{example.out}
    \end{minipage}
    \end{tabular}}}
+
 
 % ******** Math ******** %
 

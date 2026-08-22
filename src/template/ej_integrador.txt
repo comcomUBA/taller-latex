@@ -1,0 +1,53 @@
+[INSTRUCCIÓN: Insertar carátula con título, integrantes, etc.]
+[INSTRUCCIÓN: Insertar índice]
+
+INTRODUCCIÓN
+============
+
+Se estima que las listas desordenadas causan pérdidas en el orden de billones de dólares zimbabuenses a nivel global. Este trabajo investiga las causas, tanto directas como estructurales, de las listas desordenadas, las leyes y propiedades que las gobiernan, y propone un método novedoso para ordenarlas.
+
+MARCO TEÓRICO
+=============
+
+Para entender la magnitud del problema, es fundamental definir matemáticamente el caos en las estructuras de datos. Sea L un conjunto de datos finitos, podemos establecer que la ineficiencia térmica de una lista no ordenada está dada por su entropía: [INSTRUCCIÓN: Insertar una fórmula matemática EN LÍNEA que diga "E = (sumatoria de L) * N^2"]
+
+A partir de este concepto, el costo económico total (C) se puede modelar rigurosamente a partir de la inflación (Z).
+
+[INSTRUCCIÓN: Insertar una ecuación matemática EN BLOQUE que exprese que C es igual a la sumatoria desde i=1 hasta infinito de (L sub i dividido por el logaritmo natural de N), todo esto multiplicado por Z.]
+
+METODOLOGÍA
+===========
+
+Para mitigar este desastre financiero, hemos desarrollado un enfoque heurístico denominado "Ordenador Zimbabuense Rápido". La arquitectura de este sistema requiere un hardware específico.
+
+[INSTRUCCIÓN: Insertar una FIGURA.
+- Utilizar la imagen "computadora_zimbabuense.png").
+- La figura debe estar centrada.
+- Añadir el caption: "Computadora zimbabuense equipada con circuito ordenador."
+- Añadir un label: "fig:computadora"]
+
+El núcleo de nuestra solución se basa en una especificación formal rigurosa para garantizar la ausencia de fallos en el sistema. Para ello, definimos la correctitud de nuestro método utilizando lógica de Hoare. 
+
+[INSTRUCCIÓN: Insertar un entorno matemático EN BLOQUE para representar la siguiente tripla de Hoare. Convertir el lenguaje natural a lógica de primer orden.
+El texto a formatear matemáticamente es el siguiente:
+
+{ L es una lista de enteros }
+L' = OrdenarZimbabuense(L)
+{ L' es una permutación de L y para todo i en el rango de L' ⟹ L'[i-1] es menor o igual a L'[i] }
+]
+
+RESULTADOS Y CONCLUSIONES
+=========================
+
+Como se puede observar en la Figura [INSTRUCCIÓN: Insertar una REFERENCIA CRUZADA al label "fig:computadora"], la complejidad espacial se mantiene constante, mientras que la complejidad temporal mejora drásticamente.
+
+Los beneficios principales obtenidos en nuestras simulaciones incluyen:
+
+[INSTRUCCIÓN: Insertar una LISTA NO ORDENADA con los siguientes tres ítems:
+- Reducción del 99.9% en pérdidas de dólares zimbabuenses.
+- Complejidad temporal promedio de O(N log N).
+- Prevención del calentamiento global de los servidores web.]
+
+REFERENCIAS
+===========
+[INSTRUCCIÓN: Agregar una BIBLIOGRAFÍA (con el archivo zimbabue.bib) e insertar dos referencias en algún lugar del documento.]
