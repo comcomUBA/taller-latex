@@ -174,6 +174,64 @@ Hola mundo! %esto es un comentario
     
 \end{frame}
 
+\begin{frame}[fragile]{Estructura del documento}
+    \framesubtitle{Comandos de sección}
+    \begin{itemize}
+        \item A veces queremos dividir nuestro documento en partes.
+        \item \LaTeX{} nos da comandos que podemos usar para armar una estructura jerárquica de nuestro documento.
+    \end{itemize}
+
+    \pause
+
+    \begin{tabular}{l|l}
+        \begin{minipage}{0.5\linewidth}
+            \begin{minted}[fontsize=\scriptsize, resetmargins]{latex}
+\section{Introducción}
+\lipsum[1][1]
+
+\section{Historia de mi vida}
+\subsection{Nacimiento}
+\subsubsection{Lugar de nacimiento}
+\lipsum[1][3]
+            \end{minted}
+        \end{minipage}
+        &
+        % como beamer nukea \section et al, hay qye hacer estos títulos truchos
+        \begin{minipage}{0.5\linewidth}
+            \setlength{\parskip}{6pt plus 1pt minus 1pt}%
+            \raggedright\scriptsize%
+            {\normalsize\bfseries1\; Introducción}\par
+            \lipsum[1][1]\par
+            {\normalsize\bfseries2\; Historia de mi vida}\par
+            {\small\bfseries2.1\; Nacimiento}\par
+            {\footnotesize\bfseries2.1.1\; Lugar de nacimiento}\par
+            \lipsum[1][3]\par
+        \end{minipage}
+    \end{tabular}
+
+    \
+
+    \begin{itemize}
+        \item Todos los comandos de sección tienen una version * (ej. \verb|\section*{...}|) que \textcolor{codeorange}{no inserta números}.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[fragile]{Estructura del documento}
+    \framesubtitle{Índice}
+
+    \begin{itemize}
+        \item Podemos generar un índice que liste todas las secciones de nuestro documento usando el comando \mintinline{latex}|\tableofcontents|.
+        \item Todas las secciones que agreguemos con los comandos anteriores se van a agregar automáticamente.
+        \item Puede ser necesario compilar dos veces para que funcione, si se usa una instalación local.
+    \end{itemize}
+
+
+    \includegraphics[width=0.9\textwidth]{../images/ejemplo_toc.png}
+
+\end{frame}
+
+
 \begin{frame}[fragile]{Matemáticas}
     \framesubtitle{Símbolo \$}
     \begin{itemize}
@@ -357,8 +415,8 @@ def probaCondicional(A, B):
     
 \end{frame}
 
-\begin{frame}[fragile]{Ejercicio}
-A su vez, quizás queremos incluir gráficos en algún informe o presentación. Esto lo podemos hacer con el \textcolor{codeorange}{entorno} \texttt{figure} y el \textcolor{codeorange}{comando} \textbackslash includegraphics. De esta forma:
+\begin{frame}[fragile]{Figuras y referencias}
+Quizás queremos incluir gráficos en algún informe o presentación. Esto lo podemos hacer con el \textcolor{codeorange}{entorno} \texttt{figure} y el \textcolor{codeorange}{comando} \mintinline{latex}|\includegraphics|. De esta forma:
 
 \begin{multicols}{2}
 \begin{lstlisting}
@@ -375,4 +433,80 @@ A su vez, quizás queremos incluir gráficos en algún informe o presentación. 
     \caption{Titulo.}
 \end{figure}
 \end{multicols}
+\end{frame}
+
+\begin{frame}[fragile]{Figuras y referencias}
+    \setbeamertemplate{caption}[numbered]
+
+A su vez, podemos agregarle una etiqueta a una figura (o sección, ecuación) con el \textcolor{orange}{comando} \mintinline{latex}|\label|, y luego referenciarla en otro lugar con el \textcolor{orange}{comando} \mintinline{latex}|\ref|.
+
+\begin{multicols}{2}
+\begin{lstlisting}[basicstyle=\scriptsize]
+\begin{figure}[h]
+    \centering
+    \includegraphics{../images/gerbil.jpg}
+    \caption{Un gerbillo.}
+    \label{fig:gerbil}
+\end{figure}
+
+\dots
+
+Los gerbillos son muy pequeños (véase la figura~\ref{fig:gerbil} en la página~\pageref{fig:gerbil}).
+\end{lstlisting}
+
+\columnbreak
+
+    \begin{minipage}{\linewidth}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.35\textheight]{../images/gerbil.jpg}
+    \caption{Un gerbillo.}
+    \label{fig:gerbil}
+\end{figure}
+
+\dots
+
+Los gerbillos son muy pequeños (véase la figura~\ref{fig:gerbil} en la página~\pageref{fig:gerbil}).
+    \end{minipage}
+\end{multicols}
+\end{frame}
+
+\begin{frame}[fragile]{Bibliografía}
+    \begin{itemize}
+        \item También, se puede agregar una bibligrafía y citar fuentes a lo largo del documento
+        \item La bibliografía se escribe en otro formato llamado BibTeX y luego se importa. Muchas editoriales ofrecen exportar citas en formato BibTeX
+    \end{itemize}
+
+    \begin{overprint}
+        \onslide<1>
+    \begin{lstlisting}[basicstyle=\scriptsize]
+\usepackage{biblatex}
+\addbibresource{mi-bibliografia.bib}
+\begin{document}
+Había una vez un circo\cite{circo}.
+El circo daba siempre su función\cite[p.~2]{circo}.
+
+\printbibliography
+\end{document}\end{lstlisting}
+\vskip -12pt
+    \begin{lstlisting}[basicstyle=\fontencoding{T1}\selectfont\scriptsize, title=\footnotesize mi-bibliografia.bib, language=Awk]
+@misc{circo,
+    author = {Gaby and Fofó and Miliki},
+    title = {Había una vez un circo},
+    year = {1972}
+}\end{lstlisting}
+
+    \onslide<2>
+    \vskip 3em
+    \fbox{\begin{minipage}{\linewidth}
+        Había una vez un circo[1].
+        El circo daba siempre su función[1, p.2].
+
+        {\setlength{\parskip}{3.5ex plus 1ex minus .2ex}\Large\bfseries Referencias}\par
+        \begin{thebibliography}{9}
+        \bibitem{circo}
+            Gaby, Fofó y Miliki, \textit{Había una vez un circo}, 1972.
+        \end{thebibliography}
+    \end{minipage}}
+    \end{overprint}
 \end{frame}
