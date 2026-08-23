@@ -1,0 +1,69 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+
+\usepackage{amsmath} % \equation, \split, etc
+\usepackage{amssymb} % símbolos matemáticos
+\usepackage{graphicx} % \includegraphics
+\usepackage{hyperref} % \href y referencias clickeables
+\usepackage[style=ieee]{biblatex} % bibliografía
+
+\addbibresource{zimbabue.bib}
+
+\title{Avances en ordenamiento zimbabuense de listas}
+\author{José Ordenador, Marta Organiza, \textit{et al}}
+\date{Agosto 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Introducción}
+
+Se estima que las listas desordenadas causan pérdidas en el orden de billones de dólares zimbabuenses a nivel global\cite{perez2023caos}. Este trabajo investiga las causas, tanto directas como estructurales, de las listas desordenadas, las leyes y propiedades que las gobiernan, y propone un método novedoso para ordenarlas.
+
+\section{Marco teórico}
+
+Para entender la magnitud del problema, es fundamental definir matemáticamente el caos en las estructuras de datos. Sea $L$ un conjunto de datos finitos, podemos establecer que la ineficiencia térmica de una lista no ordenada está dada por su entropía: $E = (\sum L) \cdot N^2$
+
+A partir de este concepto, el costo económico total ($C$) se puede modelar rigurosamente a partir de la inflación ($Z$).
+
+\begin{equation}
+C = \left(\sum_{i=1}^{\infty} \frac{L_i}{\ln n}\right) \cdot Z
+\end{equation}
+
+\section{Metodología}
+
+Para mitigar este desastre financiero, hemos desarrollado un enfoque heurístico denominado ``Ordenador Zimbabuense Rápido". La arquitectura de este sistema requiere un hardware específico.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics{computadora_zimbabuense.png}
+    \caption{Computadora zimbabuense equipada con circuito ordenador.}
+    \label{fig:computadora}
+\end{figure}
+
+El núcleo de nuestra solución se basa en una especificación formal rigurosa para garantizar la ausencia de fallos en el sistema.\cite{dijkstra2024zim} Para ello, definimos la correctitud de nuestro método utilizando lógica de Hoare. 
+
+\begin{equation}
+\begin{split}
+    &\{ L : \mathit{seq}\langle\mathbb{Z}\rangle \} \\
+    & L' = \textit{OrdenarZimbabuense}(L) \\
+    &\{ \textit{esPermutación}(L', L) \land (\forall i : \mathbb{Z})((1 \leq i < |L'|) \to_L L'[i-1] \leq L'[i]) \}
+\end{split}
+\end{equation}
+
+\section{Resultados y conclusiones}
+
+Como se puede observar en la Figura~\ref{fig:computadora}, la complejidad espacial se mantiene constante, mientras que la complejidad temporal mejora drásticamente.
+
+Los beneficios principales obtenidos en nuestras simulaciones incluyen:
+
+\begin{itemize}
+    \item Reducción del 99.9\% en pérdidas de dólares zimbabuenses.
+    \item Complejidad temporal promedio de $O(N \log N)$.
+    \item Prevención del calentamiento global de los servidores web.
+\end{itemize}
+
+\printbibliography
+\end{document}
